@@ -45,6 +45,8 @@ Este entregable incluye:
 
 ---
 
+<img src="https://raw.githubusercontent.com/Yuly2222/infraestructura_proyecto/main/Diagrama%20Infra%20TI-Proyect_T.png" width="3000"/>
+
 ## Arquitectura General
 
 La solución implementa un modelo híbrido compuesto por:
