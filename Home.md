@@ -6,7 +6,7 @@
 
 <h3>Equipo:</h3>
 <p>
-Nicolas Esteban Munoz Sendoya<br>
+Nicolas Esteban Muñoz Sendoya<br>
 Juan David Orozco Rodriguez<br>
 Juan Jose Campos Covaleda<br>
 Yuly Dayana Rodríguez Salcedo
