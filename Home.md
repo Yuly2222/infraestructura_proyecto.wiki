@@ -1,22 +1,26 @@
-<p align="center">
+<div align="center">
 
-# Proyecto Infraestructura de TI | 2026-1
+<h1>Proyecto Infraestructura de TI | 2026-1</h1>
 
----
+<hr>
 
-### Equipo:
-Nicolas Esteban Munoz Sendoya
-Juan David Orozco Rodriguez
-Juan Jose Campos Covaleda
-
+<h3>Equipo:</h3>
+<p>
+Nicolas Esteban Munoz Sendoya<br>
+Juan David Orozco Rodriguez<br>
+Juan Jose Campos Covaleda<br>
+Yuly Dayana Rodríguez Salcedo
+</p>
 
 <br>
 
-### Profesor:
+<h3>Profesor:</h3>
+<p>
 Luis Eduardo Uribe Alvarez
+</p>
 
 <br><br>
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_Universidad_de_La_Sabana.svg" width="400"/>
+<img src="https://raw.githubusercontent.com/Yuly2222/infraestructura_proyecto/main/logouniversidad.png" width="400"/>
 
-</p>
+</div>
