@@ -154,17 +154,17 @@ Se habilita únicamente:
 
 ## Tabla de Servidores
 
-| Server Name | Ubicación | IP | Rol |
-|-------------|------------|----|-----|
-| SRV-HQ-AD-001 | HQ | 10.10.16.10 | Active Directory + DNS |
-| SRV-HQ-KC-001 | HQ | 10.10.16.20 | Keycloak |
-| SRV-HQ-ZMD-001 | HQ | 10.10.16.30 | Zammad |
-| SRV-HQ-EFS-001 | HQ | 10.10.16.40 | File Sharing |
-| SRV-HQ-JMP-001 | HQ | 10.10.18.10 | Jump Server |
-| SRV-HQ-MON-001 | HQ | 10.10.18.20 | Monitoring |
-| SRV-CLD-WEB-001 | Cloud | 10.40.10.10 | Website Público |
-| SRV-CLD-AI-001 | Cloud | 10.40.20.10 | LLaMA AI |
-| SRV-CLD-STO-001 | Cloud | N/A | Storage Serverless |
+| Server Name     | Exposure Type                | IP Address  | Server Role             | Observations                                                                                    |
+| --------------- | ---------------------------- | ----------- | ----------------------- | ----------------------------------------------------------------------------------------------- |
+| SRV-HQ-AD-001   | On-Premise – Virtual Machine | 10.10.16.10 | Active Directory + DNS  | Domain Controller. Enforces GPO (password, lockout, software restriction). Internal CA planned. |
+| SRV-HQ-KC-001   | On-Premise – Virtual Machine | 10.10.16.20 | Keycloak                | Provides SSO via OIDC/SAML. Federated with AD via LDAP. Only accessible internally.             |
+| SRV-HQ-ZMD-001  | On-Premise – Virtual Machine | 10.10.16.30 | Zammad Help Desk        | Internal web application. Authentication delegated to Keycloak. Not exposed to Internet.        |
+| SRV-HQ-EFS-001  | On-Premise – Virtual Machine | 10.10.16.40 | Enterprise File Sharing | Provides ≥15GB per user. Integrated with AD authentication. HTTPS with internal CA.             |
+| SRV-HQ-JMP-001  | On-Premise – Virtual Machine | 10.10.18.10 | Jump Server             | Only administrative entry point. SSH/RDP to internal servers restricted to this host.           |
+| SRV-HQ-MON-001  | On-Premise – Virtual Machine | 10.10.18.20 | Monitoring Server       | Monitors CPU, RAM, disk, network of on-prem and cloud servers. Access restricted to NOC.        |
+| SRV-CLD-WEB-001 | Cloud – IaaS Instance        | 10.40.10.10 | Public Website          | Hosted in cloud. HTTPS with public CA certificate. Exposed to Internet.                         |
+| SRV-CLD-AI-001  | Cloud – IaaS Instance        | 10.40.20.10 | AI Assistant (LLaMA)    | Retrieval-based assistant. Private connectivity to HQ. Access restricted to Help Desk and NOC.  |
+| SRV-CLD-STO-001 | Cloud – Serverless (Bucket)  | 10.40.10.20 | Document Storage        | Serverless object storage. Used as knowledge base repository for AI.                            |
 
 ---
 
