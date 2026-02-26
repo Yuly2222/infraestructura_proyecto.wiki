@@ -76,11 +76,6 @@ La solución implementa un modelo híbrido compuesto por:
 - Conectadas mediante VPN Tunnel hacia HQ
 
 ### Cloud
-- Website público (andeminer.com)
-- Public DNS managed via Cloud Provider DNS service (PaaS)
-- Storage serverless
-- AI Service (LLaMA) en zona aislada
-
 - Cloud Services Zone
   - Public Website (IaaS instance)
   - Public DNS managed via Cloud Provider (PaaS)
