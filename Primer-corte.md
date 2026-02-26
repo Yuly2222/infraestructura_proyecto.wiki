@@ -7,13 +7,18 @@ AndesMiner S.A. es una compañía colombiana dedicada a la extracción y procesa
 - **Regional Office: 1000 empleados**
 - **Remote Mining Site: 1000 empleados**
 
-Debido a conectividad limitada e intermitente en sitios remotos, la compañía adopta un **modelo híbrido**: servicios críticos on-premise que funcionan localmente, complementados por servicios en la nube para exposición pública y capacidades específicas (por ejemplo, asistente IA).
+Debido a condiciones de conectividad limitada e intermitente en las sedes remotas, la compañía adopta un **modelo híbrido de infraestructura**, donde:
+
+- Los servicios críticos operan **on-premise**, garantizando continuidad operativa.
+- Los servicios públicos y especializados se implementan en **la nube**.
 
 Este entregable incluye:
 
 - Diagrama de arquitectura con zonas y servicios.
 - Segmentación de red con direccionamiento IP privado.
+- Politicas de Seguridad inter-zonas
 - Tabla de servidores con roles y exposición.
+- Consideraciones de continuidad del negocio.
 
 ---
 
@@ -34,6 +39,7 @@ Este entregable incluye:
 ### Objetivos de seguridad
 - Separación en zonas de red:  
   **LAN, Internal Servers, DMZ, Management/Administration, Cloud Services, AI Services Zone**
+- Política de Default Deny.
 - Control explícito de tráfico entre zonas mediante firewall.
 - Uso obligatorio de FQDN + HTTPS.
 - TLS 1.2/1.3 únicamente.
@@ -52,16 +58,16 @@ Este entregable incluye:
 La solución implementa un modelo híbrido compuesto por:
 
 ### On-Premise (HQ)
+- LAN Zone
+  - Workstations Windows 11 Pro
+  - Joined to Active Directory domain
+
 - Internal Servers:
   - Active Directory + DNS + DHCP + Internal CA (AD CS)
   - Keycloak (SSO / Identify Federation)
   - Zammad (Help Desk Platform)
   - Enterprise File Sharing
   - Monitoring Server
-
-- LAN Zone
-  - Workstations Windows 11 Pro
-  - Joined to Active Directory domain
 
 - DMZ Zone
   - Firewall (inter-zone routing + VPN endpoint)
@@ -154,7 +160,7 @@ Rango privado base utilizado: `10.0.0.0/8`
 
 Política base: Default Deny (deny all traffic unless explicitly allowed).
 
-Se permiten únicamente los siguientes flujos:
+Flujos Permitidos:
 
 - LAN → Internal Servers:
   - DNS (53)
@@ -195,21 +201,21 @@ No existe acceso directo desde Internet hacia servidores internos.
 
 ---
 
-## DNS
+## DNS y Certificados
 
-- DNS and Certificates
-  - Public Domain: `andeminer.com`
-  - Internal Domain: `internal.andeminer.local`
+- Dominios
+  - Dominio público: `andeminer.com`
+  - Dominio interno: `internal.andeminer.local`
 
-Public DNS is managed via Cloud Provider DNS service (PaaS).
+- DNS
+  - DNS público gestionado en Cloud Provider (PaaS).
+  - DNS interno proporcionado por Active Directory.
 
-Internal DNS is provided by Active Directory.
+Certificados:
 
-Certificates:
-
-- Internal services use certificates issued by AD CS (Internal CA).
-- External services use free certificates from a trusted public CA.
-- Only TLS 1.2 and TLS 1.3 are enabled.
+- Servicios internos: certificados emitidos por AD CS.
+- Servicios externos: certificados emitidos por CA pública.
+- Solo TLS 1.2 y TLS 1.3 habilitados.
 
 ---
 
@@ -222,24 +228,24 @@ Certificates:
 
 ---
 
-## Business Continuity Consideration
+## Continuidad del Negocio
 
-The following services remain fully operational on-premise:
+En caso de caída del proveedor cloud, permanecen operativos:
 
 - Active Directory
 - Keycloak
 - Zammad
 - Enterprise File Sharing
-- Monitoring
-- VPN connectivity between sites
+- Monitoreo
+- Conectividad VPN entre sedes
 
-The only affected services would be:
+Servicios afectados:
 
-- Public Website
-- AI Assistant
-- Cloud Storage access
+- Sitio Web Público
+- Asistente IA
+- Acceso a almacenamiento cloud
 
-This ensures operational continuity for critical mining and corporate processes.
+Esto garantiza continuidad operativa de los procesos críticos de minería y gestión corporativa.
 
 ## Equipo de Trabajo
 
