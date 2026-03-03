@@ -51,7 +51,7 @@ Este entregable incluye:
 
 ---
 
-<img src="https://raw.githubusercontent.com/Yuly2222/infraestructura_proyecto/main/Diagrama%20Infra%20TI-Proyect_T.png" width="3000"/>
+<img src="https://github.com/Yuly2222/infraestructura_proyecto/blob/main/Diagrama%20Infra%20TI-Proyecto.png" width="3000"/>
 
 ## Arquitectura General
 
